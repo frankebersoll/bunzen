@@ -225,7 +225,7 @@ function generatePageComponent(
     const { layout, sectionProps, slots } = section;
 
     if (layout === "__error__") {
-      const line = sectionProps.line || i + 1;
+      const line = typeof sectionProps.line === "number" ? sectionProps.line : i + 1;
       const msg = sectionProps.message || "Unbekannter Parse-Fehler";
       sectionRenderers.push(`
 /* ── Error Section ${i} (Zeile ${line}) ── */
@@ -419,7 +419,8 @@ function parseSlots(body: string, bodyStartLine: number): Record<string, SlotInf
 
 /**
  * Parser für die bunzen Markdown-DSL (ab 2026-06-15).
- * - Sammelt ALLE Fehler und gibt sie am Ende gesammelt aus (kombinierter Error).
+ * - Bei Parse-Fehlern wird eine __error__-Section eingefügt (für robustes Dev-Erlebnis).
+ * - In Prod führen Error-Sections zum Build-Fehlschlag.
  * - Bei Frontmatter-Fehler (YAML, Layout, Leerzeilen) wird bis zum nächsten validen `---` weitergeparst (robust für Dev).
  * - Keine Leerzeilen im Frontmatter.
  * - Vor/nach section-Frontmatter mindestens eine Leerzeile (wird erzwungen, aber Parsing fährt fort).
@@ -429,7 +430,6 @@ function parseSections(source: string): SectionAst[] {
   const normalized = source.replace(/\r\n?/g, "\n");
   const lines = normalized.split("\n");
   const sections: SectionAst[] = [];
-  const errors: string[] = [];
   let i = 0;
   const n = lines.length;
 
@@ -441,7 +441,6 @@ function parseSections(source: string): SectionAst[] {
     }
 
     if (trimmed === "---") {
-      const sectionStart = i;
       const startLine = i + 1;
       try {
         i++;

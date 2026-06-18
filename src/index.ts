@@ -13,9 +13,9 @@ const vuePlugin = createVuePlugin(config);
 const bunzenPlugin: BunPlugin = {
   name: "bunzen",
   setup(build) {
-    mdPlugin.setup(build);
-    mdxPlugin.setup(build);
-    vuePlugin.setup(build);
+    void mdPlugin.setup(build);
+    void mdxPlugin.setup(build);
+    void vuePlugin.setup(build);
   },
 };
 

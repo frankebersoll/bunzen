@@ -41,5 +41,5 @@ export async function devCommand(rootDir: string): Promise<void> {
     },
   });
 
-  console.log(`\n🌐 Dev-Server: ${server.url}\n`);
+  console.log(`\n🌐 Dev-Server: ${String(server.url)}\n`);
 }
