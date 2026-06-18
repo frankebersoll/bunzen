@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=node_modules/bunzen/schema.json
+# bunzen.yaml – Konfiguration für das bunzen Build-Toolkit
+# Generiert von "bunzen init", manuell anpassbar.
+
+# Verzeichnisse (relativ zum Projekt-Root)
+pages: pages # .md-Dateien + index.html
+layouts: src/layouts # .vue Layout-Komponenten
+components: src/components # .vue Komponenten (auto-import in MDX)
+assets: assets # Statische Assets (Bilder, Fonts)
+output: dist # Build-Output
+
+# Dev-Server
+dev:
+  port: 3000
+
+# Build-Optionen
+build:
+  target: browser
+  minify: true
+  sourcemap: false

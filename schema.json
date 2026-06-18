@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "bunzen Konfiguration",
+  "type": "object",
+  "properties": {
+    "pages": {
+      "type": "string",
+      "description": "Verzeichnis mit .md-Dateien und index.html",
+      "default": "pages"
+    },
+    "layouts": {
+      "type": "string",
+      "description": "Verzeichnis mit .vue Layout-Komponenten",
+      "default": "src/layouts"
+    },
+    "components": {
+      "type": "string",
+      "description": "Verzeichnis mit .vue Komponenten (auto-import in MDX)",
+      "default": "src/components"
+    },
+    "assets": {
+      "type": "string",
+      "description": "Verzeichnis mit statischen Assets (Bilder, Fonts)",
+      "default": "assets"
+    },
+    "output": {
+      "type": "string",
+      "description": "Build-Output-Verzeichnis",
+      "default": "dist"
+    },
+    "dev": {
+      "type": "object",
+      "description": "Dev-Server-Einstellungen",
+      "properties": {
+        "port": {
+          "type": "number",
+          "description": "Port für den Dev-Server",
+          "default": 3000
+        }
+      }
+    },
+    "build": {
+      "type": "object",
+      "description": "Build-Optionen",
+      "properties": {
+        "target": {
+          "type": "string",
+          "enum": ["browser", "bun"],
+          "description": "Build-Target",
+          "default": "browser"
+        },
+        "minify": {
+          "type": "boolean",
+          "description": "JS/CSS minifizieren",
+          "default": true
+        },
+        "sourcemap": {
+          "type": "boolean",
+          "description": "Sourcemaps generieren",
+          "default": false
+        }
+      }
+    }
+  }
+}
