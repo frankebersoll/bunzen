@@ -34,7 +34,7 @@ Mehrere Seiten werden über `vue-router` als Client-Side-Routes innerhalb einer 
 - Generiert `IndexPage`-Komponente **inline** (kein Selbst-Import)
 - Importiert alle anderen Seiten als Komponenten
 - Konfiguriert `vue-router` mit `createWebHashHistory()`
-- Mounted Vue-App auf `#app` mit `RouterView`
+- Mounted Vue-App auf `#root` mit `RouterView`
 - Routen-Beispiele: `pages/legal/impressum.md` → `/#/legal/impressum`
 
 **Andere `.md`-Dateien → Komponenten-Modul:**

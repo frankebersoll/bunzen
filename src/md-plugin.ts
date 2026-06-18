@@ -156,8 +156,8 @@ const App = defineComponent({
 });
 
 /* ── Vue-App mounten ── */
-const appEl = document.getElementById("app");
-if (!appEl) throw new Error("#app not found");
+const appEl = document.getElementById("root");
+if (!appEl) throw new Error("#root not found");
 
 if (appEl._vueApp) {
   appEl._vueApp.unmount();
@@ -165,7 +165,7 @@ if (appEl._vueApp) {
 
 const app = createApp(App);
 app.use(router);
-app.mount("#app");
+app.mount("#root");
 appEl._vueApp = app;
 
 /* 🔥 HMR – preserved aktuelle Route beim Reload */

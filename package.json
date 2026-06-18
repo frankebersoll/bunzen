@@ -35,7 +35,7 @@
   },
   "scripts": {
     "build": "bunup",
-    "dev": "bunup --watch",
+    "dev": "bun --cwd demo ../src/cli dev",
     "lint": "oxfmt && oxlint && tsc --noEmit",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check"
